@@ -1,0 +1,80 @@
+{
+  "seed": 2026121430,
+  "charts": "f55fa793af30dec9c828eacb26fbcc490526f00e218411fc2e067741d23c0054",
+  "seconds": 9.2,
+  "threads": 16,
+  "queries": {
+    "three-LJ-300": {
+      "line": "3bp",
+      "ip": "LJ",
+      "open": 300,
+      "deal": "6d7h9hAc3c"
+    },
+    "three-LJ-250": {
+      "line": "3bp",
+      "ip": "LJ",
+      "open": 250,
+      "deal": "5d9d2h5cAc"
+    },
+    "three-LJ-200": {
+      "line": "3bp",
+      "ip": "LJ",
+      "open": 200,
+      "deal": "5cJd3c4dTd"
+    },
+    "three-HJ-300": {
+      "line": "3bp",
+      "ip": "HJ",
+      "open": 300,
+      "deal": "5c6dKd9sQd"
+    },
+    "three-HJ-250": {
+      "line": "3bp",
+      "ip": "HJ",
+      "open": 250,
+      "deal": "Qd3h8d2hTs"
+    },
+    "three-HJ-200": {
+      "line": "3bp",
+      "ip": "HJ",
+      "open": 200,
+      "deal": "2c2s8hAh2h"
+    },
+    "three-CO-300": {
+      "line": "3bp",
+      "ip": "CO",
+      "open": 300,
+      "deal": "Js4s9dQc8d"
+    },
+    "three-CO-250": {
+      "line": "3bp",
+      "ip": "CO",
+      "open": 250,
+      "deal": "Kh4h4s8s9s"
+    },
+    "three-CO-200": {
+      "line": "3bp",
+      "ip": "CO",
+      "open": 200,
+      "deal": "As9h2s3dKc"
+    },
+    "three-BTN-300": {
+      "line": "3bp",
+      "ip": "BTN",
+      "open": 300,
+      "deal": "TdJhQh2cKh"
+    },
+    "three-BTN-250": {
+      "line": "3bp",
+      "ip": "BTN",
+      "open": 250,
+      "deal": "8h9s6dQc2c"
+    },
+    "three-BTN-200": {
+      "line": "3bp",
+      "ip": "BTN",
+      "open": 200,
+      "deal": "2sTd8d9sAh"
+    }
+  }
+}

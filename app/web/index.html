@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<title>Riffle</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.dataset.theme = localStorage.getItem("solver-theme") || "paper";</script>
+</head>
+<body>
+<header>
+  <div class="mark">Riffle</div>
+  <button id="spot" class="spot" title="Show or hide the spot setup"></button>
+  <select id="recent" class="quiet" aria-label="Recent solves"></select>
+  <button id="theme" class="quiet" title="Switch between paper and ink (T)"></button>
+  <button id="keys" class="quiet" title="Keyboard shortcuts">Keys</button>
+</header>
+<main>
+  <aside id="setup">
+    <section>
+      <h2>Spot</h2>
+      <div class="row">
+        <select id="format" aria-label="Game"></select>
+        <select id="preset" aria-label="Preflop line"></select>
+      </div>
+      <div class="row two">
+        <label>Pot, bb<input id="pot" type="number" min="0.5" step="0.5"></label>
+        <label>Stack behind, bb<input id="stack" type="number" min="0.5" step="0.5"></label>
+      </div>
+    </section>
+    <section>
+      <h2>Board <span class="hint">3 to 5 cards</span></h2>
+      <div class="row">
+        <div id="board" class="cards"></div>
+        <button id="random">Random</button>
+        <button id="clear-board">Clear</button>
+      </div>
+      <div id="deck" class="deck"></div>
+    </section>
+    <section>
+      <h2>Ranges</h2>
+      <button id="range0" class="range-button"></button>
+      <button id="range1" class="range-button"></button>
+    </section>
+    <section>
+      <h2>Bet sizes <span class="hint">% of pot</span></h2>
+      <div class="row"><select id="tree-preset" aria-label="Size preset"></select></div>
+      <table id="tree"><thead><tr><th></th><th>Bets</th><th>Raises</th></tr></thead><tbody></tbody></table>
+      <details>
+        <summary>More tree options</summary>
+        <label class="inline"><input id="allin" type="checkbox"> Add all-in</label>
+        <label>Max raises per street<input id="max-raises" type="number" min="0" max="10" step="1" placeholder="no cap"></label>
+        <label>All-in when a bet commits this % of stack<input id="threshold" type="number" min="1" max="100"></label>
+        <label>Add all-in up to this % of pot<input id="allin-max" type="number" min="1" max="1000"></label>
+      </details>
+    </section>
+    <section>
+      <h2>Solve</h2>
+      <label>Stop after
+        <span class="pair">
+          <input id="amount" type="number" inputmode="decimal">
+          <select id="stop">
+            <option value="seconds">seconds</option>
+            <option value="iterations">iterations</option>
+          </select>
+        </span>
+      </label>
+      <button id="solve" class="primary">Solve</button>
+      <p id="error" class="error" hidden></p>
+    </section>
+  </aside>
+  <section id="work">
+    <div id="live" class="live" hidden>
+      <span id="live-label"></span>
+      <b id="live-count"></b><span>iterations</span>
+      <span id="live-time" class="time"></span>
+      <i id="live-bar"></i>
+    </div>
+    <div id="empty" class="empty">
+      <p class="big">No solve yet.</p>
+      <p>Pick a preflop line and a board on the left, then press Solve. A flop takes about ten seconds by default, turns and rivers less.</p>
+    </div>
+    <div id="solved" hidden>
+      <div class="tape">
+        <div id="line" class="line"></div>
+        <div id="facts" class="facts"></div>
+      </div>
+      <div id="low" class="low" hidden></div>
+      <div id="lock" class="lockbar" hidden></div>
+      <div id="mixbar" class="mixbar"></div>
+      <div id="actions" class="actions"></div>
+      <div class="cols">
+        <div class="left">
+          <div class="viewbar">
+            <div id="seats" class="tabs"></div>
+            <div id="modes" class="tabs"></div>
+            <span id="filter-note" class="filter-note"></span>
+            <span class="exports">
+              <button id="copy" class="quiet" title="Copy this range as text">Copy range</button>
+              <a id="csv" class="quiet button">CSV</a>
+              <a id="json" class="quiet button">JSON</a>
+            </span>
+          </div>
+          <div class="matrix-box"><div id="matrix" class="matrix"></div></div>
+          <canvas id="strip" class="strip" height="64"></canvas>
+          <p id="strip-note" class="caption"></p>
+        </div>
+        <div class="inspector">
+          <div id="inspect-tabs" class="tabs wide"></div>
+          <div id="inspect" class="inspect"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="range-dialog">
+  <form method="dialog">
+    <h2 id="range-title"></h2>
+    <div class="range-tools">
+      <label>Weight <b id="weight-label"></b><input id="weight" type="range" min="0" max="100" step="5" value="100"></label>
+      <button type="button" id="range-all">All</button>
+      <button type="button" id="range-none">Clear</button>
+      <span id="range-count" class="hint"></span>
+    </div>
+    <div id="range-grid" class="matrix editor"></div>
+    <label>As text <span class="hint">AA, AKs:0.5, T9s</span><textarea id="range-text" rows="3" spellcheck="false"></textarea></label>
+    <div class="row end">
+      <button type="button" id="range-apply-text">Apply text</button>
+      <button class="primary">Done</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="deal-dialog">
+  <form method="dialog">
+    <h2 id="deal-title"></h2>
+    <p class="hint">The next street is solved from the ranges that reach it on this line.</p>
+    <label><span id="deal-limit-label">Stop after</span>
+      <span class="pair">
+        <input id="deal-amount" type="number" inputmode="decimal">
+        <select id="deal-stop">
+          <option value="seconds">seconds</option>
+          <option value="iterations">iterations</option>
+        </select>
+      </span>
+    </label>
+    <p class="hint">Then pick the card.</p>
+    <div id="deal-deck" class="deck"></div>
+    <div class="row end"><button>Cancel</button></div>
+  </form>
+</dialog>
+
+<dialog id="keys-dialog">
+  <form method="dialog">
+    <h2>Keyboard</h2>
+    <table class="keys">
+      <tr><td><kbd>1</kbd> to <kbd>9</kbd></td><td>Take that action</td></tr>
+      <tr><td><kbd>Backspace</kbd></td><td>Step back one action</td></tr>
+      <tr><td><kbd>W</kbd></td><td>Switch between the two players' ranges</td></tr>
+      <tr><td><kbd>S</kbd> <kbd>E</kbd> <kbd>Q</kbd></td><td>Strategy, EV, equity view</td></tr>
+      <tr><td><kbd>H</kbd> <kbd>B</kbd> <kbd>R</kbd> <kbd>G</kbd> <kbd>U</kbd></td><td>Hand, breakdown, ranges, graph, runouts panel</td></tr>
+      <tr><td><kbd>L</kbd></td><td>Lock this decision: set its strategy and solve the rest around it</td></tr>
+      <tr><td>hold <kbd>C</kbd></td><td>On a locked solve: show the unlocked solve at this decision</td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>Clear pinned hand, filters and isolated action</td></tr>
+      <tr><td><kbd>[</kbd></td><td>Show or hide the setup</td></tr>
+      <tr><td><kbd>T</kbd></td><td>Paper or ink theme</td></tr>
+      <tr><td><kbd>Ctrl</kbd> <kbd>Enter</kbd></td><td>Solve</td></tr>
+    </table>
+    <div class="row end"><button class="primary">Close</button></div>
+  </form>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>

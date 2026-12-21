@@ -1,0 +1,454 @@
+{
+  "seed": 2026121429,
+  "charts_sha256": "f55fa793af30dec9c828eacb26fbcc490526f00e218411fc2e067741d23c0054",
+  "games": {
+    "4bp-200-LJ-0": {
+      "line": "4bp",
+      "open": 200,
+      "ip": "LJ",
+      "deal": "QsAcJh2s5c",
+      "old_ranks": false
+    },
+    "4bp-200-HJ-0": {
+      "line": "4bp",
+      "open": 200,
+      "ip": "HJ",
+      "deal": "5dQc4s6sTs",
+      "old_ranks": false
+    },
+    "4bp-200-CO-0": {
+      "line": "4bp",
+      "open": 200,
+      "ip": "CO",
+      "deal": "9cKs7d5cKh",
+      "old_ranks": true
+    },
+    "4bp-200-BTN-0": {
+      "line": "4bp",
+      "open": 200,
+      "ip": "BTN",
+      "deal": "4h5cKdTsJc",
+      "old_ranks": false
+    },
+    "4bp-250-LJ-0": {
+      "line": "4bp",
+      "open": 250,
+      "ip": "LJ",
+      "deal": "Js6dAc5h2c",
+      "old_ranks": true
+    },
+    "4bp-250-HJ-0": {
+      "line": "4bp",
+      "open": 250,
+      "ip": "HJ",
+      "deal": "5s5hQd8c3c",
+      "old_ranks": true
+    },
+    "4bp-250-CO-0": {
+      "line": "4bp",
+      "open": 250,
+      "ip": "CO",
+      "deal": "As6c4d9dQs",
+      "old_ranks": false
+    },
+    "4bp-250-BTN-0": {
+      "line": "4bp",
+      "open": 250,
+      "ip": "BTN",
+      "deal": "4dAdTh5hJd",
+      "old_ranks": false
+    },
+    "4bp-300-LJ-0": {
+      "line": "4bp",
+      "open": 300,
+      "ip": "LJ",
+      "deal": "6cTh8s4hQc",
+      "old_ranks": false
+    },
+    "4bp-300-HJ-0": {
+      "line": "4bp",
+      "open": 300,
+      "ip": "HJ",
+      "deal": "TcKh2hQd9s",
+      "old_ranks": false
+    },
+    "4bp-300-CO-0": {
+      "line": "4bp",
+      "open": 300,
+      "ip": "CO",
+      "deal": "2s8s6d2dKh",
+      "old_ranks": true
+    },
+    "4bp-300-BTN-0": {
+      "line": "4bp",
+      "open": 300,
+      "ip": "BTN",
+      "deal": "7c3s6s7h5d",
+      "old_ranks": true
+    },
+    "4bp-200-LJ-1": {
+      "line": "4bp",
+      "open": 200,
+      "ip": "LJ",
+      "deal": "As7sTsAc6h",
+      "old_ranks": false
+    },
+    "4bp-200-HJ-1": {
+      "line": "4bp",
+      "open": 200,
+      "ip": "HJ",
+      "deal": "3h3sKs3dTh",
+      "old_ranks": false
+    },
+    "4bp-200-CO-1": {
+      "line": "4bp",
+      "open": 200,
+      "ip": "CO",
+      "deal": "4s4h5c5s9d",
+      "old_ranks": true
+    },
+    "4bp-200-BTN-1": {
+      "line": "4bp",
+      "open": 200,
+      "ip": "BTN",
+      "deal": "8sTs4h4s2c",
+      "old_ranks": false
+    },
+    "4bp-250-LJ-1": {
+      "line": "4bp",
+      "open": 250,
+      "ip": "LJ",
+      "deal": "9hTc5sTsAc",
+      "old_ranks": false
+    },
+    "4bp-250-HJ-1": {
+      "line": "4bp",
+      "open": 250,
+      "ip": "HJ",
+      "deal": "7d3sTh2h2d",
+      "old_ranks": true
+    },
+    "4bp-250-CO-1": {
+      "line": "4bp",
+      "open": 250,
+      "ip": "CO",
+      "deal": "5d5s7h6sKc",
+      "old_ranks": false
+    },
+    "4bp-250-BTN-1": {
+      "line": "4bp",
+      "open": 250,
+      "ip": "BTN",
+      "deal": "3dJcAcKs3h",
+      "old_ranks": false
+    },
+    "4bp-300-LJ-1": {
+      "line": "4bp",
+      "open": 300,
+      "ip": "LJ",
+      "deal": "JdKd2h5s5h",
+      "old_ranks": true
+    },
+    "4bp-300-HJ-1": {
+      "line": "4bp",
+      "open": 300,
+      "ip": "HJ",
+      "deal": "4cJh6c3hKc",
+      "old_ranks": false
+    },
+    "4bp-300-CO-1": {
+      "line": "4bp",
+      "open": 300,
+      "ip": "CO",
+      "deal": "2dQdTd6c9s",
+      "old_ranks": true
+    },
+    "4bp-300-BTN-1": {
+      "line": "4bp",
+      "open": 300,
+      "ip": "BTN",
+      "deal": "9hKs2sQhJs",
+      "old_ranks": false
+    },
+    "4bp-200-LJ-2": {
+      "line": "4bp",
+      "open": 200,
+      "ip": "LJ",
+      "deal": "4cKd2cTd9d",
+      "old_ranks": false
+    },
+    "4bp-200-HJ-2": {
+      "line": "4bp",
+      "open": 200,
+      "ip": "HJ",
+      "deal": "Qh7c5s8c7s",
+      "old_ranks": false
+    },
+    "4bp-200-CO-2": {
+      "line": "4bp",
+      "open": 200,
+      "ip": "CO",
+      "deal": "4sJh6c3cKs",
+      "old_ranks": false
+    },
+    "4bp-200-BTN-2": {
+      "line": "4bp",
+      "open": 200,
+      "ip": "BTN",
+      "deal": "2c9hJd7s5c",
+      "old_ranks": false
+    },
+    "4bp-250-LJ-2": {
+      "line": "4bp",
+      "open": 250,
+      "ip": "LJ",
+      "deal": "5h9dKs8hQd",
+      "old_ranks": false
+    },
+    "4bp-250-HJ-2": {
+      "line": "4bp",
+      "open": 250,
+      "ip": "HJ",
+      "deal": "KdAd5s4cQs",
+      "old_ranks": true
+    },
+    "4bp-250-CO-2": {
+      "line": "4bp",
+      "open": 250,
+      "ip": "CO",
+      "deal": "9sQdKc7s8s",
+      "old_ranks": false
+    },
+    "4bp-250-BTN-2": {
+      "line": "4bp",
+      "open": 250,
+      "ip": "BTN",
+      "deal": "6d2d5s9c8c",
+      "old_ranks": false
+    },
+    "4bp-300-LJ-2": {
+      "line": "4bp",
+      "open": 300,
+      "ip": "LJ",
+      "deal": "6h5c2hAsAc",
+      "old_ranks": false
+    },
+    "4bp-300-HJ-2": {
+      "line": "4bp",
+      "open": 300,
+      "ip": "HJ",
+      "deal": "3d3cQdAhKs",
+      "old_ranks": false
+    },
+    "4bp-300-CO-2": {
+      "line": "4bp",
+      "open": 300,
+      "ip": "CO",
+      "deal": "5sAsJs7c5c",
+      "old_ranks": false
+    },
+    "4bp-300-BTN-2": {
+      "line": "4bp",
+      "open": 300,
+      "ip": "BTN",
+      "deal": "As8d4d5hTc",
+      "old_ranks": true
+    },
+    "4bp-200-LJ-3": {
+      "line": "4bp",
+      "open": 200,
+      "ip": "LJ",
+      "deal": "Th8s3hJd9d",
+      "old_ranks": false
+    },
+    "4bp-200-HJ-3": {
+      "line": "4bp",
+      "open": 200,
+      "ip": "HJ",
+      "deal": "6cTcTh5h2s",
+      "old_ranks": false
+    },
+    "4bp-200-CO-3": {
+      "line": "4bp",
+      "open": 200,
+      "ip": "CO",
+      "deal": "TcJsTs3sQc",
+      "old_ranks": false
+    },
+    "4bp-200-BTN-3": {
+      "line": "4bp",
+      "open": 200,
+      "ip": "BTN",
+      "deal": "2h6c4cTdAs",
+      "old_ranks": true
+    },
+    "4bp-250-LJ-3": {
+      "line": "4bp",
+      "open": 250,
+      "ip": "LJ",
+      "deal": "TcQc3hKd9h",
+      "old_ranks": true
+    },
+    "4bp-250-HJ-3": {
+      "line": "4bp",
+      "open": 250,
+      "ip": "HJ",
+      "deal": "2c6d2s4dKh",
+      "old_ranks": false
+    },
+    "4bp-250-CO-3": {
+      "line": "4bp",
+      "open": 250,
+      "ip": "CO",
+      "deal": "3c4c3sTh3h",
+      "old_ranks": true
+    },
+    "4bp-250-BTN-3": {
+      "line": "4bp",
+      "open": 250,
+      "ip": "BTN",
+      "deal": "6s5c4sAdAs",
+      "old_ranks": true
+    },
+    "4bp-300-LJ-3": {
+      "line": "4bp",
+      "open": 300,
+      "ip": "LJ",
+      "deal": "4d2h5sAdJs",
+      "old_ranks": true
+    },
+    "4bp-300-HJ-3": {
+      "line": "4bp",
+      "open": 300,
+      "ip": "HJ",
+      "deal": "9h9cJs3sKc",
+      "old_ranks": false
+    },
+    "4bp-300-CO-3": {
+      "line": "4bp",
+      "open": 300,
+      "ip": "CO",
+      "deal": "Td5cThQh9s",
+      "old_ranks": false
+    },
+    "4bp-300-BTN-3": {
+      "line": "4bp",
+      "open": 300,
+      "ip": "BTN",
+      "deal": "Ts8s8dJs3c",
+      "old_ranks": true
+    },
+    "3bp-300-LJ-0": {
+      "line": "3bp",
+      "open": 300,
+      "ip": "LJ",
+      "deal": "3cJdAd4hAh",
+      "old_ranks": false
+    },
+    "3bp-300-HJ-0": {
+      "line": "3bp",
+      "open": 300,
+      "ip": "HJ",
+      "deal": "Th4sJdTd3s",
+      "old_ranks": false
+    },
+    "3bp-300-CO-0": {
+      "line": "3bp",
+      "open": 300,
+      "ip": "CO",
+      "deal": "JcQs2d9h4s",
+      "old_ranks": false
+    },
+    "3bp-300-BTN-0": {
+      "line": "3bp",
+      "open": 300,
+      "ip": "BTN",
+      "deal": "Kd4dTd9d8s",
+      "old_ranks": true
+    },
+    "srp-200-LJ-0": {
+      "line": "srp",
+      "open": 200,
+      "ip": "LJ",
+      "deal": "Th5h8hQh5d",
+      "old_ranks": false
+    },
+    "srp-200-HJ-0": {
+      "line": "srp",
+      "open": 200,
+      "ip": "HJ",
+      "deal": "9hTc2dAh4h",
+      "old_ranks": false
+    },
+    "srp-200-CO-0": {
+      "line": "srp",
+      "open": 200,
+      "ip": "CO",
+      "deal": "4c9cTcQc7s",
+      "old_ranks": false
+    },
+    "srp-200-BTN-0": {
+      "line": "srp",
+      "open": 200,
+      "ip": "BTN",
+      "deal": "6c7cTc9dKs",
+      "old_ranks": true
+    },
+    "srp-250-LJ-0": {
+      "line": "srp",
+      "open": 250,
+      "ip": "LJ",
+      "deal": "Jc9hQdKhJd",
+      "old_ranks": false
+    },
+    "srp-250-HJ-0": {
+      "line": "srp",
+      "open": 250,
+      "ip": "HJ",
+      "deal": "Tc7h5sAcKh",
+      "old_ranks": false
+    },
+    "srp-250-CO-0": {
+      "line": "srp",
+      "open": 250,
+      "ip": "CO",
+      "deal": "9sQdTd7d8d",
+      "old_ranks": false
+    },
+    "srp-250-BTN-0": {
+      "line": "srp",
+      "open": 250,
+      "ip": "BTN",
+      "deal": "2c6sJh8cKd",
+      "old_ranks": true
+    },
+    "srp-300-LJ-0": {
+      "line": "srp",
+      "open": 300,
+      "ip": "LJ",
+      "deal": "5d2c7d9d7c",
+      "old_ranks": true
+    },
+    "srp-300-HJ-0": {
+      "line": "srp",
+      "open": 300,
+      "ip": "HJ",
+      "deal": "7s4cTh8hTc",
+      "old_ranks": false
+    },
+    "srp-300-CO-0": {
+      "line": "srp",
+      "open": 300,
+      "ip": "CO",
+      "deal": "Jh5h7hQc9c",
+      "old_ranks": false
+    },
+    "srp-300-BTN-0": {
+      "line": "srp",
+      "open": 300,
+      "ip": "BTN",
+      "deal": "Kh7sKs7hJd",
+      "old_ranks": false
+    }
+  }
+}
