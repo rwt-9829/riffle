@@ -7,7 +7,19 @@ machine's own browser.
 Riffle solves flops, turns and rivers for two players with your ranges, stacks and bet sizes, and shows the
 strategy matrix, action frequencies, equity and EV, with node locks, runout reports and CSV/JSON export.
 
-## Run
+## Download
+
+Ready-made builds for Windows and Linux (x86-64 with AVX2) are on the
+[Releases page](https://github.com/rwt-9829/riffle/releases).
+
+- **Windows:** unzip `Riffle-windows-x64.zip` and open `Riffle.exe`. The app opens in its own window (it uses
+  Microsoft's WebView2, which Windows 11 includes; without it the app opens in your browser). The build is not
+  code-signed, so Windows SmartScreen may ask before running it.
+- **Linux:** `tar -xzf Riffle-linux-x64.tar.gz`, then run `Riffle/Riffle`. The app opens in your browser.
+
+These are built by `.github/workflows/release.yml` with `app/desktop/build.py`.
+
+## Run from source
 
     git clone https://github.com/rwt-9829/riffle
     cd riffle
@@ -15,7 +27,7 @@ strategy matrix, action frequencies, equity and EV, with node locks, runout repo
 
 The first run builds the solver (a few minutes), then the app opens at http://127.0.0.1:8765.
 
-Requirements: Linux or macOS, Python 3.12+, GCC 11+ with OpenMP (`g++`). On Windows, use WSL.
+Requirements: Linux or macOS, Python 3.12+, GCC 11+ with OpenMP (`g++`). On Windows, use the download above or WSL.
 
 On macOS, Apple's `g++` is clang without OpenMP, so install GCC and point the build at it:
 
@@ -109,6 +121,7 @@ best-response measurement on the solved betting tree, not a certification.
 - `app/engine/`: two small native helpers (check-down equity and per-hand EV), and the build steps that add node
   locks, per-decision flop EV and the live iteration count to the solver programs.
 - `app/web/`: the page, plain HTML/CSS/JS with no dependencies.
+- `app/desktop/`: packaging of the downloads (PyInstaller), and the check that solves with a finished package.
 - `app/tests/`: run `.venv/bin/python -m unittest` from `app/`.
 - `solver/src/`: C++ sources of the solver programs. `solver/build.sh` compiles them into `solver/build/`.
 - `solver/*.py`, `solver/*.json`: the scripts and settings that prepare a solve and read its result.

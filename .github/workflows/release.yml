@@ -1,0 +1,70 @@
+# Builds the downloadable Riffle app for Linux and Windows and checks each package by solving with it.
+# Run it by hand (Actions tab), or push a tag like v0.1.0 to also attach the downloads to a release.
+name: release
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, windows-2022]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: ${{ matrix.os == 'windows-2022' && 'msys2 {0}' || 'bash' }}
+    env:
+      JOBS: 4
+      PYTHONUTF8: 1
+      SOLVER_ARCH: -march=x86-64-v3   # any computer with AVX2
+    steps:
+      - shell: bash
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - if: runner.os == 'Windows'
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          path-type: inherit
+          install: mingw-w64-ucrt-x86_64-gcc
+      - name: Tools
+        run: |
+          python -m pip install -q -r app/requirements.txt pyinstaller==6.22.3
+          if [ "$RUNNER_OS" = Windows ]; then python -m pip install -q pywebview==6.2.1; fi
+          g++ --version | head -1
+      - name: Build the solver
+        run: |
+          sh solver/build.sh
+          sh app/engine/build.sh
+          python -B app/engine/r315.py
+      - name: App tests
+        if: runner.os == 'Linux'
+        working-directory: app
+        run: python -m unittest
+      - name: Package and check
+        working-directory: app
+        run: |
+          python desktop/build.py
+          python desktop/smoke.py desktop/dist/Riffle/Riffle
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Riffle-${{ runner.os }}
+          path: |
+            app/desktop/dist/*.zip
+            app/desktop/dist/*.tar.gz
+      - if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            app/desktop/dist/*.zip
+            app/desktop/dist/*.tar.gz

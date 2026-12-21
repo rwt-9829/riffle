@@ -2,4 +2,6 @@ __pycache__/
 *.pyc
 .venv/
 build/
+/app/desktop/work/
+/app/desktop/dist/
 /app/data/

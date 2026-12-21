@@ -121,7 +121,9 @@ def progress():
 
 
 def run(script, args, timeout, locks=None, live=False):
-    command = [sys.executable, *map(str, script), *map(str, args), "--threads", str(config.THREADS)]
+    # The packaged app has no separate Python: it starts itself again with --script (desktop/main.py).
+    python = [sys.executable, "--script"] if config.FROZEN else [sys.executable]
+    command = [*python, *map(str, script), *map(str, args), "--threads", str(config.THREADS)]
     env = dict(os.environ, APP_LOCKS=str(locks) if locks else "", SOLVER_PROGRESS=str(PROGRESS) if live else "")
     try:
         done = subprocess.run(command, cwd=config.ENGINE, capture_output=True, text=True, timeout=timeout, env=env)

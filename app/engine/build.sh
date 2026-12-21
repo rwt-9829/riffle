@@ -9,12 +9,15 @@ case "$(uname -m):$(uname -s)" in
     aarch64:*|arm64:*) arch=-mcpu=native ;;
     *) arch=-march=native ;;
 esac
+arch=${SOLVER_ARCH:-$arch}
 cc=${CXX:-g++}
 if test -z "${CXX:-}" && command -v g++-16 >/dev/null; then cc=g++-16; fi
+libs=
+case "$(uname -s)" in MINGW*|MSYS*) arch="$arch -I$here/../../solver/win"; libs="-static -Wl,--stack,16777216 -lpsapi" ;; esac
 mkdir -p "$here/build"
 for tool in equity_tool ev_tool; do
     "$cc" -O3 $arch -std=c++17 -fopenmp -I"$native" "$here/$tool.cpp" \
-        "$native/build/equity.o" "$native/build/handeval.o" -o "$here/build/$tool"
+        "$native/build/equity.o" "$native/build/handeval.o" -o "$here/build/$tool" $libs
 done
 
 # The research EV pass reports action values at the root only. This copy also writes them for
@@ -66,7 +69,7 @@ if test -f "$src/fullcfr.cpp"; then
         print "      }"
     }' "$src/fullcfr.cpp" > "$dest/fullcfr.cpp"
     "$cc" -O3 $arch -I"$bench/build" -fno-trapping-math -std=c++17 -fopenmp -fPIC -I"$cpp" \
-        -o "$dest/build/fullcfr" "$dest/fullcfr.cpp" "$cpp/build/eqmatrix.o" "$cpp/build/handeval.o" "$cpp/tree.cpp"
+        -o "$dest/build/fullcfr" "$dest/fullcfr.cpp" "$cpp/build/eqmatrix.o" "$cpp/build/handeval.o" "$cpp/tree.cpp" $libs
 fi
 
 # Turn and river solves: the solver can hold any decision of its street fixed, but its command line cannot ask for it.
@@ -87,7 +90,7 @@ if test -f "$core/main.cpp"; then
     index($0, tick) { print "      app_progress(it);" }
     { print }' "$flop/runouts.cpp" > "$dest/fullcfr/runouts.cpp"
     "$cc" -O3 $arch -I"$bench/build" -fno-trapping-math -std=c++17 -fopenmp -fPIC -I"$core" \
-        -o "$dest/fullcfr/build/fullcfr" "$dest/fullcfr/runouts.cpp" "$core/build/eqmatrix.o" "$core/build/handeval.o" "$core/build/tree.o"
+        -o "$dest/fullcfr/build/fullcfr" "$dest/fullcfr/runouts.cpp" "$core/build/eqmatrix.o" "$core/build/handeval.o" "$core/build/tree.o" $libs
     for f in "$core"/build/*; do
         case "$f" in */nlhe_solve|*/main.o) ;; *) ln -sf "$f" "$dest/cpp/build/" ;; esac
     done
@@ -110,5 +113,5 @@ if test -f "$core/main.cpp"; then
         objs="$objs $core/build/$o.o"
     done
     "$cc" -O3 $arch -fno-trapping-math -std=c++17 -fopenmp -fPIC -I"$core" -I"$here" \
-        "$dest/cpp/app_main.cpp" $objs -o "$dest/cpp/build/nlhe_solve"
+        "$dest/cpp/app_main.cpp" $objs -o "$dest/cpp/build/nlhe_solve" $libs
 fi

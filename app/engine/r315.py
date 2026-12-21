@@ -23,16 +23,18 @@ def main():
     if text.count(tick) != 1:
         raise SystemExit("R315's loop changed; update engine/r315.py")
     text = b'#include "progress.h"\n' + text.replace(tick, b"      app_progress(it);\n" + tick)
-    # Memory from posix_memalign is released with free.
     if text.count(b"_aligned_free(") != 4:
         raise SystemExit("R315's allocation sites changed; update engine/r315.py")
-    cpp.write_bytes(text.replace(b"_aligned_free(", b"std::free("))
+    windows = os.name == "nt"
+    # Outside Windows, memory from posix_memalign is released with free.
+    cpp.write_bytes(text if windows else text.replace(b"_aligned_free(", b"std::free("))
     shutil.copy2(Path(__file__).with_name("progress.h"), cpp.parent)
     cxx = shlex.split(os.getenv("CXX", "g++"))
     flags = ["-O3", "-fno-trapping-math", "-std=c++17", "-fopenmp", "-Inlhe/cpp", "-march=haswell", "-fPIC"]
     OUT.mkdir(parents=True, exist_ok=True)
     units = ["nlhe/fullcfr/fullcfr.cpp", "nlhe/cpp/eqmatrix.cpp", "nlhe/cpp/handeval.cpp", "nlhe/cpp/tree.cpp"]
-    subprocess.run([*cxx, *flags, "-o", str(OUT / "fullcfr"), *units], cwd=src, check=True)
+    extra = [f"-I{(SOLVER / 'win').as_posix()}", "-static", "-Wl,--stack,16777216", "-lpsapi"] if windows else []
+    subprocess.run([*cxx, *flags, "-o", str(OUT / "fullcfr"), *units, *extra], cwd=src, check=True)
 
 
 if __name__ == "__main__":
