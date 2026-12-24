@@ -130,6 +130,15 @@ best-response measurement on the solved betting tree, not a certification.
 The solver sources are the output of a long research process, flattened into the final code. File and option names
 carry the numbers of the experiments they came from (`query30.py`, `plan59.py`, `pay115.h` and so on).
 
+## Support
+
+Riffle is free. If it helps you and you want to support the work, donations are welcome on the **Ethereum network**
+(ETH, or tokens such as USDT and USDC sent over Ethereum):
+
+    0x98C57057f54a9877E3c7249Adb053E943aF98FeF
+
+Please send on Ethereum mainnet only; funds sent to this address over another network may not be recoverable.
+
 ## Licence
 
 GPL-3.0, see [LICENSE](LICENSE). The fonts in `app/web/fonts` (Archivo, IBM Plex Mono) are under the SIL Open Font

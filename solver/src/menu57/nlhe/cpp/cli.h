@@ -69,8 +69,6 @@ int run_tool(int argc, char** argv, int min_args, const char* usage, Body&& body
     return 2;
   }
   try {
-#ifdef REBEL_LICENSE_GATE
-#endif
     return body();
   } catch (const std::exception& e) {
     std::fflush(stdout);
